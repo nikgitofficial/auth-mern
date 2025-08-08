@@ -75,12 +75,13 @@ export const refreshToken = async (req, res) => {
     await user.save();
 
     // 4. Set new refresh token cookie
-    res.cookie("refreshToken", newRefreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+  res.cookie("refreshToken", refreshToken, {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",  // true in prod, false in dev
+  sameSite: "none", // THIS IS THE KEY: allow cross-site cookies
+  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+});
+
 
     res.json({ accessToken, user: { id: user._id, username: user.username, email: user.email } });
   } catch (err) {

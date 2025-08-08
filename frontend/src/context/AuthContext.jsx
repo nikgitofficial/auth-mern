@@ -13,9 +13,9 @@ export const AuthProvider = ({ children }) => {
   
 const refreshAccessToken = async () => {
   try {
-    const res = await axios.get("/auth/refresh");
+    const res = await axios.post("/auth/refresh");  // use POST here
     setAccessToken(res.data.accessToken);
-    setUser(res.data.user);  // <-- Save user info here
+    setUser(res.data.user);
     axios.defaults.headers.common["Authorization"] = `Bearer ${res.data.accessToken}`;
   } catch (err) {
     setUser(null);
@@ -24,6 +24,7 @@ const refreshAccessToken = async () => {
     setLoading(false);
   }
 };
+
 
   useEffect(() => {
     refreshAccessToken();
