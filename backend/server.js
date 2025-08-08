@@ -18,7 +18,12 @@ app.use(cors({
   credentials: true,
 }));
 
-const allowedOrigin = "http://localhost:5173";
+const allowedOrigin = process.env.FRONTEND_URL;
+
+app.use(cors({
+  origin: allowedOrigin,
+  credentials: true,
+}));
 
 app.use("/api/auth/refresh", (req, res, next) => {
   const origin = req.get("Origin");
@@ -27,6 +32,7 @@ app.use("/api/auth/refresh", (req, res, next) => {
   }
   next();
 });
+
 
 app.use("/api/auth", authRoutes);
 

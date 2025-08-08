@@ -1,9 +1,10 @@
 import axios from "axios";
 
 const instance = axios.create({
-  baseURL: "http://localhost:5000/api",
-  withCredentials: true // important for sending cookies
+  baseURL: import.meta.env.VITE_API_URL,
+  withCredentials: true,
 });
+
 
 // Axios interceptor for automatic token refresh
 instance.interceptors.response.use(
